@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartRecruiters Jobs API: Search 180K+ Job Listings</title>
+<meta name="description" content="Get every SmartRecruiters job posting as JSON or CSV: 180,000+ open jobs from 1,400+ companies, checked daily, no company list needed. API examples in curl, Pyt">
+<link rel="canonical" href="https://anointedxwolf.github.io/career-site-jobs/smartrecruiters.html">
+<meta property="og:type" content="website"><meta property="og:title" content="SmartRecruiters Jobs API: Search 180K+ Job Listings"><meta property="og:description" content="Get every SmartRecruiters job posting as JSON or CSV: 180,000+ open jobs from 1,400+ companies, checked daily, no company list needed. API examples in curl, Pyt"><meta property="og:url" content="https://anointedxwolf.github.io/career-site-jobs/smartrecruiters.html">
+<style>
+/* Layout: one 64rem reading column. Home = facts, system grid, API call, reference. System pages read like API docs. */
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --ink: #14213a; --muted: #55647a; --line: #d8dfe9;
+  --accent: #0a6b66; --accent-ink: #ffffff; --accent-soft: #e1f0ee;
+  --code-bg: #101b2c; --code-ink: #d9e4f1; --code-label: #8fa3bd;
+  --note-bg: #fff4dc; --note-ink: #5a4100;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c131f; --surface: #121b29; --ink: #e4eaf2; --muted: #9babbf; --line: #24324a;
+  --accent: #4fc2b8; --accent-ink: #062320; --accent-soft: #143230;
+  --code-bg: #08101b; --code-ink: #d5e1ef; --code-label: #7f93ad;
+  --note-bg: #3a2e12; --note-ink: #f3dfae; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0c131f; --surface: #121b29; --ink: #e4eaf2; --muted: #9babbf; --line: #24324a;
+  --accent: #4fc2b8; --accent-ink: #062320; --accent-soft: #143230;
+  --code-bg: #08101b; --code-ink: #d5e1ef; --code-label: #7f93ad;
+  --note-bg: #3a2e12; --note-ink: #f3dfae; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font-body); }
+.wrap { max-width: 64rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.draft { background: var(--note-bg); color: var(--note-ink); font-size: .9rem; }
+.draft .wrap { padding-block: .5rem; }
+header.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding-block: .8rem; }
+.brand { font: 700 1.05rem/1.2 var(--font-display); color: var(--ink); text-decoration: none; letter-spacing: -.01em; margin-right: auto; }
+.brand span { color: var(--accent); }
+nav.links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .95rem; }
+nav.links a { color: var(--muted); text-decoration: none; }
+nav.links a:hover, nav.links a[aria-current] { color: var(--ink); }
+main .wrap { padding-block: 2rem 3rem; }
+.crumbs { font-size: .85rem; color: var(--muted); }
+.crumbs a { color: var(--muted); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; letter-spacing: -.015em; }
+h1 { font-size: clamp(2rem, 4.5vw, 2.9rem); margin: .4rem 0 .8rem; max-width: 22ch; }
+h2 { font-size: 1.55rem; margin: 3rem 0 .75rem; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 .4rem; }
+p, li { max-width: 68ch; }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; margin: 0 0 1.25rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 600; color: var(--accent); margin: 0; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 0; }
+.btn { display: inline-block; padding: .65rem 1.05rem; border-radius: 6px; font-weight: 600; text-decoration: none; border: 1px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.secondary { color: var(--accent); background: transparent; }
+dl.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 2rem 0 0; }
+dl.facts div { background: var(--surface); padding: .85rem 1rem; }
+dl.facts dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+dl.facts dd { margin: .15rem 0 0; font: 600 1.35rem/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.systems { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: .75rem; padding: 0; list-style: none; }
+.systems a { display: block; height: 100%; padding: .85rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink); }
+.systems a:hover { border-color: var(--accent); }
+.systems strong { display: block; font: 600 1.05rem/1.3 var(--font-display); }
+.systems span { font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.presets { padding: 0; list-style: none; display: grid; gap: .6rem; }
+.presets li { max-width: none; }
+figure.code { margin: 1rem 0; min-width: 0; }
+figure.code figcaption { font: 600 .75rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--code-label); background: var(--code-bg); padding: .7rem 1rem 0; border-radius: 8px 8px 0 0; }
+figure.code pre { margin: 0; background: var(--code-bg); color: var(--code-ink); padding: .6rem 1rem 1rem; border-radius: 0 0 8px 8px; overflow-x: auto; font: .85rem/1.55 var(--font-mono); }
+code { font-family: var(--font-mono); font-size: .9em; }
+p code, li code, td code { background: var(--accent-soft); padding: .05rem .3rem; border-radius: 4px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
+th { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.ours td { background: var(--accent-soft); }
+details { border-bottom: 1px solid var(--line); padding: .75rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: .5rem 0 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; }
+.grid2 > * { min-width: 0; }
+.muted { color: var(--muted); }
+footer.bottom { border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+footer.bottom .wrap { padding-block: 1.5rem 2.5rem; }
+footer.bottom p { max-width: none; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Career Site <span>Jobs</span></a>
+<nav class="links" aria-label="Main"><a href="index.html#systems" aria-current="page">Job systems</a><a href="compare.html">Compare</a><a href="index.html#pricing">Pricing</a><a href="https://apify.com/trap_check/career-site-jobs">Open on Apify</a></nav>
+</div></header><main><div class="wrap">
+<p class="crumbs"><a href="index.html">Career Site Jobs</a> / <a href="index.html#systems">Job systems</a> / SmartRecruiters</p>
+<p class="eyebrow">SmartRecruiters job postings</p>
+<h1>SmartRecruiters Jobs API</h1>
+<p class="lead">Search 180,000+ open jobs from 1,400+ companies that hire on SmartRecruiters in one go: mid-size and large employers worldwide: restaurants, hotels, retailers, engineering and testing firms, such as Domino's, Bosch Group, AECOM. Each company's SmartRecruiters careers site is checked about once a day.</p>
+<div class="ctas"><a class="btn primary" href="https://apify.com/trap_check/smartrecruiters-jobs-api">Open SmartRecruiters Jobs API on Apify</a><a class="btn secondary" href="#api">See the API call</a></div>
+<dl class="facts">
+<div><dt>Open jobs</dt><dd>180K+</dd></div>
+<div><dt>Companies</dt><dd>1,400+</dd></div>
+<div><dt>Checked</dt><dd>Daily</dd></div>
+<div><dt>Price</dt><dd>$3 / 1,000</dd></div>
+</dl>
+
+<h2>Is there an official SmartRecruiters jobs API?</h2>
+<p>Not one that searches across employers. SmartRecruiters publishes a postings API per company (you need each company's SmartRecruiters ID), with no search across companies. This tool reads every company's public SmartRecruiters listings each day and puts them in one search, so you don't need a list of companies.</p>
+
+<h2 id="api">Get SmartRecruiters jobs with one API call</h2>
+<p>This asks for 100 project manager jobs in the US. Add filters for location, remote, seniority, pay, posting date or companies, the same as in the Apify form.</p>
+<div class="grid2">
+<figure class="code"><figcaption>curl</figcaption><pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/trap_check~smartrecruiters-jobs-api/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer $APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;keywords&quot;:[&quot;project manager&quot;],&quot;countries&quot;:[&quot;US&quot;],&quot;maxResults&quot;:100}'</code></pre></figure>
+<figure class="code"><figcaption>JavaScript (Node 18+)</figcaption><pre><code>const res = await fetch(
+  &quot;https://api.apify.com/v2/acts/trap_check~smartrecruiters-jobs-api/run-sync-get-dataset-items&quot;,
+  {
+    method: &quot;POST&quot;,
+    headers: {
+      Authorization: `Bearer ${process.env.APIFY_TOKEN}`,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+    },
+    body: JSON.stringify({&quot;keywords&quot;:[&quot;project manager&quot;],&quot;countries&quot;:[&quot;US&quot;],&quot;maxResults&quot;:100}),
+  },
+);
+const jobs = await res.json();
+console.log(jobs.length, jobs[0].title);</code></pre></figure>
+</div>
+<figure class="code"><figcaption>Python (pip install apify-client)</figcaption><pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+run = client.actor(&quot;trap_check/smartrecruiters-jobs-api&quot;).call(run_input={
+    &quot;keywords&quot;: [&quot;project manager&quot;],
+    &quot;countries&quot;: [&quot;US&quot;],
+    &quot;maxResults&quot;: 100,
+})
+for job in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(job[&quot;title&quot;], &quot;|&quot;, job[&quot;company&quot;], &quot;|&quot;, job[&quot;location&quot;], &quot;|&quot;, job[&quot;url&quot;])</code></pre></figure>
+<p class="muted">Get a token in Apify Console under Settings, API &amp; Integrations. The call waits for the run and returns the jobs as JSON. Add <code>&amp;format=csv</code> to the URL for CSV.</p>
+
+<h2>What each job looks like</h2>
+<p>One real SmartRecruiters job from the index (fields are empty when the employer doesn't publish them):</p>
+<figure class="code"><figcaption>JSON</figcaption><pre><code>{
+  &quot;title&quot;: &quot;Study Project Manager II&quot;,
+  &quot;company&quot;: &quot;AbbVie&quot;,
+  &quot;location&quot;: &quot;North Chicago, IL, United States&quot;,
+  &quot;country&quot;: &quot;US&quot;,
+  &quot;workplaceType&quot;: &quot;hybrid&quot;,
+  &quot;seniority&quot;: &quot;manager&quot;,
+  &quot;department&quot;: &quot;Research&quot;,
+  &quot;employmentType&quot;: &quot;Full-time&quot;,
+  &quot;jobType&quot;: null,
+  &quot;salaryMin&quot;: null,
+  &quot;salaryMax&quot;: null,
+  &quot;salaryCurrency&quot;: null,
+  &quot;salaryPeriod&quot;: null,
+  &quot;postedAt&quot;: &quot;2026-11-20T22:24:15.000Z&quot;,
+  &quot;firstSeenAt&quot;: &quot;2026-11-21T21:48:15.000Z&quot;,
+  &quot;url&quot;: &quot;https://jobs.smartrecruiters.com/abbvie/3743990017018636&quot;,
+  &quot;sourceAts&quot;: &quot;smartrecruiters&quot;,
+  &quot;companyId&quot;: &quot;smartrecruiters:abbvie&quot;,
+  &quot;id&quot;: &quot;smartrecruiters:abbvie:3743990017018636&quot;,
+  &quot;status&quot;: &quot;open&quot;,
+  &quot;closedAt&quot;: null,
+  &quot;salary&quot;: null
+}</code></pre></figure>
+<p>SmartRecruiters career sites rarely publish pay in their listings, so salary fields are usually empty in search results. Turn on descriptions to read pay from the job text where the employer includes it.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Field</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><code>title</code>, <code>company</code>, <code>location</code>, <code>country</code></td><td>Job title, employer, location text and two-letter country code</td></tr>
+<tr><td><code>workplaceType</code></td><td><code>remote</code>, <code>hybrid</code> or <code>onsite</code> where the employer or the listing says so</td></tr>
+<tr><td><code>seniority</code>, <code>department</code>, <code>employmentType</code></td><td>Worked out from the title, and the employer's own department and job type</td></tr>
+<tr><td><code>salaryMin</code>, <code>salaryMax</code>, <code>salaryCurrency</code>, <code>salaryPeriod</code>, <code>salary</code></td><td>Posted pay, when the employer publishes it</td></tr>
+<tr><td><code>postedAt</code>, <code>firstSeenAt</code></td><td>The employer's posting date, and when our daily check first found the job</td></tr>
+<tr><td><code>url</code></td><td>The job page on the employer's careers site, where people apply</td></tr>
+<tr><td><code>sourceAts</code>, <code>companyId</code>, <code>id</code></td><td>Stable ids for de-duplication</td></tr>
+<tr><td><code>descriptionText</code>, <code>descriptionHtml</code></td><td>Full description, when you turn descriptions on (no extra charge)</td></tr>
+</tbody></table></div>
+
+<h2>A daily feed of new and closed SmartRecruiters jobs</h2>
+<p>For job boards and datasets: each run returns only the jobs first seen since your previous run, plus the ones employers took down, so your copy stays current. The first run returns the newest matching jobs, up to Max jobs.</p>
+<figure class="code"><figcaption>Input</figcaption><pre><code>{
+  &quot;countries&quot;: [
+    &quot;US&quot;
+  ],
+  &quot;onlyNewSinceLastRun&quot;: true,
+  &quot;includeClosedJobs&quot;: true,
+  &quot;maxResults&quot;: 1000
+}</code></pre></figure>
+<p>Ready to run: <a href="https://apify.com/trap_check/smartrecruiters-jobs-api/examples/smartrecruiters-daily-job-feed">Daily SmartRecruiters job feed: new and closed jobs in the US</a>. Schedule it daily in Apify (Schedules tab) and send the results to Google Sheets, a webhook or your own database.</p>
+
+<h2>Every open job at one company</h2>
+<p>Name the company, or paste its SmartRecruiters careers-page link, and leave the keywords empty.</p>
+<figure class="code"><figcaption>Input</figcaption><pre><code>{
+  &quot;companies&quot;: [
+    &quot;Domino's&quot;
+  ],
+  &quot;maxResults&quot;: 200
+}</code></pre></figure>
+<p>Ready to run: <a href="https://apify.com/trap_check/smartrecruiters-jobs-api/examples/smartrecruiters-company-jobs-export">Export all SmartRecruiters jobs from one company</a>.</p>
+
+<h2>Pricing</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Apify plan</th><th>Per 1,000 jobs</th></tr></thead>
+<tbody>
+<tr><td>Free</td><td class="num">$3.00</td></tr>
+<tr><td>Bronze</td><td class="num">$2.70</td></tr>
+<tr><td>Silver</td><td class="num">$2.40</td></tr>
+<tr><td>Gold and up</td><td class="num">$2.10</td></tr>
+<tr><td>Closed jobs in a daily feed</td><td class="num">$1.00</td></tr>
+</tbody></table></div>
+<p>Full descriptions cost nothing extra, and each run has a tiny start fee ($0.00005). Apify's free monthly credit covers about 1,600 jobs. Set a maximum charge per run in the run options to cap spend.</p>
+
+<h2>Questions</h2>
+<details><summary>How do I get all SmartRecruiters jobs without a list of companies?</summary><p>Search here. 1,400+ companies that hire on SmartRecruiters are already indexed and checked daily, so a search like <code>project manager</code> returns matches from all of them at once.</p></details>
+<details><summary>How fresh are the jobs?</summary><p>Every company is checked about once every 24 hours. <code>firstSeenAt</code> tells you when we first found each job, and closed jobs are marked when they come down.</p></details>
+<details><summary>Does it include LinkedIn or Indeed jobs?</summary><p>No. Only jobs from employers' own SmartRecruiters career sites, where they appear first and disappear when filled.</p></details>
+<details><summary>Can I search other job systems too?</summary><p>Yes. <a href="https://apify.com/trap_check/career-site-jobs">Career Site Jobs API</a> searches all 12 job systems at once, with the same data and price.</p></details>
+
+<h2>Other job systems</h2>
+<p><a href="workday.html">Workday</a> · <a href="greenhouse.html">Greenhouse</a> · <a href="lever.html">Lever</a> · <a href="ashby.html">Ashby</a> · <a href="icims.html">iCIMS</a> · <a href="oracle.html">Oracle</a> · <a href="workable.html">Workable</a> · <a href="bamboohr.html">BambooHR</a> · <a href="paylocity.html">Paylocity</a> · <a href="recruitee.html">Recruitee</a> · <a href="personio.html">Personio</a></p>
+</div></main><footer class="bottom"><div class="wrap">
+<p>Career Site Jobs runs on Apify and is made by <a href="https://apify.com/trap_check">trap_check</a>. Counts are rounded down from our index on December 1, 2026.</p>
+<p>Not affiliated with or endorsed by Workday, Greenhouse, Lever, Ashby, iCIMS, Oracle, SmartRecruiters, Workable, BambooHR, Paylocity, Recruitee or Personio. The tools read the job listings employers publish on their own public careers pages.</p>
+</div></footer>
+</body>
+</html>

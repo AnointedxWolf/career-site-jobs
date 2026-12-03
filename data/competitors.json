@@ -1,0 +1,116 @@
+[
+ {
+  "id": "fantastic-jobs~career-site-job-listing-api",
+  "url": "https://apify.com/fantastic-jobs/career-site-job-listing-api",
+  "title": "Career Site Job Listing API",
+  "description": "The perfect Job Posting API for high-quality real jobs! Direct postings from over 275k+ company career sites across 58 ATS platforms like: Workday, Greenhouse, and Ashby. Enriched with AI and LinkedIn company data! Includes Lever, Rippling, SuccessFactors, iCIMS. Powered by Fantastic.jobs",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": {
+   "apify-default-dataset-item": {
+    "title": "job",
+    "usd": 0.012
+   },
+   "apify-actor-start": {
+    "title": "Actor Start",
+    "usd": 0.01
+   }
+  },
+  "rentalUsd": null,
+  "users30d": 1624,
+  "reviews": 14,
+  "rating": 4.1138969294345324,
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "fantastic-jobs~career-site-job-listing-feed",
+  "url": "https://apify.com/fantastic-jobs/career-site-job-listing-feed",
+  "title": "Career Site Job Listing Feed",
+  "description": "The perfect Job Posting Feed for high-quality real jobs! Direct postings from over 275k company career sites across 58 ATS platforms like: Workday, Greenhouse, and Ashby. Enriched with AI and LinkedIn company data! Includes Lever, Rippling, SuccessFactors, iCIMS. Powered by Fantastic.jobs",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": {
+   "apify-default-dataset-item": {
+    "title": "job",
+    "usd": 0.0025
+   },
+   "apify-actor-start": {
+    "title": "Actor Start",
+    "usd": 0.1
+   }
+  },
+  "rentalUsd": null,
+  "users30d": 273,
+  "reviews": 9,
+  "rating": 4.994453837539955,
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "jobo.world~ats-jobs-api",
+  "url": "https://apify.com/jobo.world/ats-jobs-api",
+  "title": "Career Site Jobs API",
+  "description": "Formerly ATS Jobs API. Search 7 million+ live jobs straight from employer career sites on 200+ ATS platforms in one call: Greenhouse, Lever, Ashby, Workday, iCIMS, SuccessFactors and more. Filter by title, location, salary, skills and company. Built for job boards, AI agents and recruiting tools.",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": {
+   "apify-default-dataset-item": {
+    "title": "Job",
+    "usd": 0.004
+   },
+   "apify-actor-start": {
+    "title": "Actor Start",
+    "usd": 0.00005
+   }
+  },
+  "rentalUsd": null,
+  "users30d": 280,
+  "reviews": 3,
+  "rating": 4.576716092276141,
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "jtpalms~ats-jobs-index",
+  "url": "https://apify.com/jtpalms/ats-jobs-index",
+  "title": "Career Site Jobs: ATS Job Postings API for Greenhouse, Lever",
+  "description": "Job postings from 17,000+ company career sites, read from the official job-board APIs of Greenhouse, Ashby, Lever, Workable, Teamtailor and other ATS platforms, indexed twice a day. Filter by keyword, location, remote, department, job type, posted date, company, domain or pay. USD 3 per 1,000 jobs.",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": {
+   "job": {
+    "title": "Job returned",
+    "usd": 0.003
+   },
+   "apify-actor-start": {
+    "title": "Actor Start",
+    "usd": 0.00005
+   }
+  },
+  "rentalUsd": null,
+  "users30d": 98,
+  "reviews": 0,
+  "rating": 0,
+  "checked": "2026-12-01"
+ },
+ {
+  "id": "trap_check~career-site-jobs",
+  "url": "https://apify.com/trap_check/career-site-jobs",
+  "title": "Career Site Jobs API: Greenhouse, Workday, Lever + 9 more",
+  "description": "Search 2M+ jobs from 40,000+ companies' career sites (Greenhouse, Workday, Lever, Ashby, SmartRecruiters, Workable, BambooHR, Recruitee, Personio, iCIMS, Paylocity, Oracle). Filter by keyword, location, remote, pay, experience, language; skip agencies. Daily new/closed feeds. $3 per 1,000 jobs.",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": {
+   "apify-actor-start": {
+    "title": "Actor Start",
+    "usd": 0.00005
+   },
+   "job": {
+    "title": "Job",
+    "usd": 0.003
+   },
+   "closed-job": {
+    "title": "Closed job",
+    "usd": 0.001
+   }
+  },
+  "rentalUsd": null,
+  "users30d": 0,
+  "reviews": 0,
+  "rating": 0,
+  "checked": "2026-12-01"
+ }
+]

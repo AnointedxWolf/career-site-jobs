@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anointedxwolf.github.io/career-site-jobs/sitemap.xml

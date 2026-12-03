@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Career Site Job APIs on Apify Compared (Dec 2026)</title>
+<meta name="description" content="Price and stated coverage of the career site job APIs on Apify: Career Site Jobs, fantastic.jobs, jobo.world and more, checked December 2026.">
+<link rel="canonical" href="https://anointedxwolf.github.io/career-site-jobs/compare.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Career Site Job APIs on Apify Compared (Dec 2026)"><meta property="og:description" content="Price and stated coverage of the career site job APIs on Apify: Career Site Jobs, fantastic.jobs, jobo.world and more, checked December 2026."><meta property="og:url" content="https://anointedxwolf.github.io/career-site-jobs/compare.html">
+<style>
+/* Layout: one 64rem reading column. Home = facts, system grid, API call, reference. System pages read like API docs. */
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --ink: #14213a; --muted: #55647a; --line: #d8dfe9;
+  --accent: #0a6b66; --accent-ink: #ffffff; --accent-soft: #e1f0ee;
+  --code-bg: #101b2c; --code-ink: #d9e4f1; --code-label: #8fa3bd;
+  --note-bg: #fff4dc; --note-ink: #5a4100;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c131f; --surface: #121b29; --ink: #e4eaf2; --muted: #9babbf; --line: #24324a;
+  --accent: #4fc2b8; --accent-ink: #062320; --accent-soft: #143230;
+  --code-bg: #08101b; --code-ink: #d5e1ef; --code-label: #7f93ad;
+  --note-bg: #3a2e12; --note-ink: #f3dfae; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0c131f; --surface: #121b29; --ink: #e4eaf2; --muted: #9babbf; --line: #24324a;
+  --accent: #4fc2b8; --accent-ink: #062320; --accent-soft: #143230;
+  --code-bg: #08101b; --code-ink: #d5e1ef; --code-label: #7f93ad;
+  --note-bg: #3a2e12; --note-ink: #f3dfae; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font-body); }
+.wrap { max-width: 64rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.draft { background: var(--note-bg); color: var(--note-ink); font-size: .9rem; }
+.draft .wrap { padding-block: .5rem; }
+header.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding-block: .8rem; }
+.brand { font: 700 1.05rem/1.2 var(--font-display); color: var(--ink); text-decoration: none; letter-spacing: -.01em; margin-right: auto; }
+.brand span { color: var(--accent); }
+nav.links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .95rem; }
+nav.links a { color: var(--muted); text-decoration: none; }
+nav.links a:hover, nav.links a[aria-current] { color: var(--ink); }
+main .wrap { padding-block: 2rem 3rem; }
+.crumbs { font-size: .85rem; color: var(--muted); }
+.crumbs a { color: var(--muted); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; letter-spacing: -.015em; }
+h1 { font-size: clamp(2rem, 4.5vw, 2.9rem); margin: .4rem 0 .8rem; max-width: 22ch; }
+h2 { font-size: 1.55rem; margin: 3rem 0 .75rem; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 .4rem; }
+p, li { max-width: 68ch; }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; margin: 0 0 1.25rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 600; color: var(--accent); margin: 0; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 0; }
+.btn { display: inline-block; padding: .65rem 1.05rem; border-radius: 6px; font-weight: 600; text-decoration: none; border: 1px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.secondary { color: var(--accent); background: transparent; }
+dl.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 2rem 0 0; }
+dl.facts div { background: var(--surface); padding: .85rem 1rem; }
+dl.facts dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+dl.facts dd { margin: .15rem 0 0; font: 600 1.35rem/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.systems { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: .75rem; padding: 0; list-style: none; }
+.systems a { display: block; height: 100%; padding: .85rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink); }
+.systems a:hover { border-color: var(--accent); }
+.systems strong { display: block; font: 600 1.05rem/1.3 var(--font-display); }
+.systems span { font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.presets { padding: 0; list-style: none; display: grid; gap: .6rem; }
+.presets li { max-width: none; }
+figure.code { margin: 1rem 0; min-width: 0; }
+figure.code figcaption { font: 600 .75rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--code-label); background: var(--code-bg); padding: .7rem 1rem 0; border-radius: 8px 8px 0 0; }
+figure.code pre { margin: 0; background: var(--code-bg); color: var(--code-ink); padding: .6rem 1rem 1rem; border-radius: 0 0 8px 8px; overflow-x: auto; font: .85rem/1.55 var(--font-mono); }
+code { font-family: var(--font-mono); font-size: .9em; }
+p code, li code, td code { background: var(--accent-soft); padding: .05rem .3rem; border-radius: 4px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
+th { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.ours td { background: var(--accent-soft); }
+details { border-bottom: 1px solid var(--line); padding: .75rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: .5rem 0 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; }
+.grid2 > * { min-width: 0; }
+.muted { color: var(--muted); }
+footer.bottom { border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+footer.bottom .wrap { padding-block: 1.5rem 2.5rem; }
+footer.bottom p { max-width: none; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Career Site <span>Jobs</span></a>
+<nav class="links" aria-label="Main"><a href="index.html#systems">Job systems</a><a href="compare.html" aria-current="page">Compare</a><a href="index.html#pricing">Pricing</a><a href="https://apify.com/trap_check/career-site-jobs">Open on Apify</a></nav>
+</div></header><main><div class="wrap">
+<p class="crumbs"><a href="index.html">Career Site Jobs</a> / Compare</p>
+<h1>Career site job APIs on Apify, compared</h1>
+<p class="lead">Several Apify tools sell job postings taken from company career sites. This table shows each one's price and the coverage it states on its Apify listing, checked on December 1, 2026. We make Career Site Jobs, so the choice of tools and the advice below are ours; the coverage numbers are each tool's own claim and we haven't verified them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>Coverage, as the listing states it</th><th>Per 1,000 jobs (free plan)</th><th>Per run</th></tr></thead>
+<tbody>
+<tr><td><a href="https://apify.com/fantastic-jobs/career-site-job-listing-api" rel="nofollow">Career Site Job Listing API</a><br><span class="muted">fantastic-jobs</span></td><td>275k+ company career sites on 58 ATS platforms, with AI and LinkedIn company data</td><td class="num">$12.00</td><td class="num">$0.01</td></tr>
+<tr><td><a href="https://apify.com/fantastic-jobs/career-site-job-listing-feed" rel="nofollow">Career Site Job Listing Feed</a><br><span class="muted">fantastic-jobs</span></td><td>Same data as their API, delivered as a feed</td><td class="num">$2.50</td><td class="num">$0.10</td></tr>
+<tr><td><a href="https://apify.com/jobo.world/ats-jobs-api" rel="nofollow">Career Site Jobs API</a><br><span class="muted">jobo.world</span></td><td>7 million+ live jobs on 200+ ATS platforms</td><td class="num">$4.00</td><td class="num">$0.00005</td></tr>
+<tr><td><a href="https://apify.com/jtpalms/ats-jobs-index" rel="nofollow">Career Site Jobs: ATS Job Postings API for Greenhouse, Lever</a><br><span class="muted">jtpalms</span></td><td>17,000+ company career sites, indexed twice a day</td><td class="num">$3.00</td><td class="num">$0.00005</td></tr>
+<tr class="ours"><td><a href="https://apify.com/trap_check/career-site-jobs">Career Site Jobs API: Greenhouse, Workday, Lever + 9 more</a><br><span class="muted">trap_check (ours)</span></td><td>2M+ open jobs from 40,000+ companies on 12 job systems (our own count, rounded down)</td><td class="num">$3.00<br><span class="muted">$2.10 on Gold</span></td><td class="num">$0.00005</td></tr>
+</tbody></table></div>
+<p class="muted">Prices are Apify free-plan prices from each listing's pricing on December 1, 2026. Paid Apify plans can be cheaper. Check each listing for current prices.</p>
+
+<h2>How to choose</h2>
+<ul>
+<li><strong>Widest coverage, or company data from LinkedIn:</strong> the fantastic-jobs and jobo.world listings state the largest coverage.</li>
+<li><strong>Lowest price per job for the big job systems, with a daily new and closed feed:</strong> Career Site Jobs, at $3.00 per 1,000 on the free plan and $2.10 on Gold.</li>
+<li><strong>One job system only:</strong> our <a href="index.html#systems">single-system tools</a> have the same data and price, with a page each.</li>
+<li><strong>LinkedIn or Indeed postings:</strong> none of these. Use a job-board scraper.</li>
+</ul>
+<p>Most of these tools let you run a small search first. Try two on the same query and compare the jobs you get back.</p>
+</div></main><footer class="bottom"><div class="wrap">
+<p>Career Site Jobs runs on Apify and is made by <a href="https://apify.com/trap_check">trap_check</a>. Counts are rounded down from our index on December 1, 2026.</p>
+<p>Not affiliated with or endorsed by Workday, Greenhouse, Lever, Ashby, iCIMS, Oracle, SmartRecruiters, Workable, BambooHR, Paylocity, Recruitee or Personio. The tools read the job listings employers publish on their own public careers pages.</p>
+</div></footer>
+</body>
+</html>
