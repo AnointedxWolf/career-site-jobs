@@ -23,7 +23,7 @@ const CHECKED = "December 1, 2026";
 const APIFY = "https://apify.com/trap_check";
 const MAIN = `${APIFY}/career-site-jobs`;
 const REGION = { recruitee: ["NL"], personio: [] };
-const ORDER = ["workday", "greenhouse", "lever", "ashby", "icims", "oracle", "smartrecruiters", "workable", "bamboohr", "paylocity", "recruitee", "personio"];
+const ORDER = ["workday", "greenhouse", "lever", "ashby", "icims", "oracle", "workable", "bamboohr", "paylocity", "recruitee", "personio"];
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const short = (n) => { const v = Number(String(n).replace(/[^0-9]/g, "")); return v >= 1000 ? `${Math.floor(v / 1000)}K+` : `${v}+`; };
@@ -123,7 +123,7 @@ function nav(current) {
 }
 const footer = () => `<footer class="bottom"><div class="wrap">
 <p>Career Site Jobs runs on Apify and is made by <a href="${APIFY}">trap_check</a>. Counts are rounded down from our index on ${CHECKED}.</p>
-<p>Not affiliated with or endorsed by Workday, Greenhouse, Lever, Ashby, iCIMS, Oracle, SmartRecruiters, Workable, BambooHR, Paylocity, Recruitee or Personio. The tools read the job listings employers publish on their own public careers pages.</p>
+<p>Not affiliated with or endorsed by Workday, Greenhouse, Lever, Ashby, iCIMS, Oracle, Workable, BambooHR, Paylocity, Recruitee or Personio. The tools read the job listings employers publish on their own public careers pages.</p>
 </div></footer>`;
 const draft = () => (PREVIEW ? `<div class="draft"><div class="wrap">Draft for review, not public yet. Links to apify.com go to the live tools.</div></div>` : "");
 
@@ -220,17 +220,17 @@ function home() {
   const body = `
 <p class="eyebrow">Job postings API</p>
 <h1>Every job on 40,000+ company career sites, in one search</h1>
-<p class="lead">Career Site Jobs reads the job listings employers post on their own career sites, on Workday, Greenhouse, Lever, iCIMS and 8 more job systems, and checks each company about once a day. Search 2 million+ open jobs by title, location, remote, pay and seniority, or take new and closed jobs as a daily feed. No code needed, or one API call.</p>
+<p class="lead">Career Site Jobs reads the job listings employers post on their own career sites, on Workday, Greenhouse, Lever, iCIMS and 7 more job systems, and checks each company about once a day. Search 1.8 million+ open jobs by title, location, remote, pay and seniority, or take new and closed jobs as a daily feed. No code needed, or one API call.</p>
 <div class="ctas"><a class="btn primary" href="${MAIN}">Try it on Apify</a><a class="btn secondary" href="#api">See the API call</a></div>
 <dl class="facts">
-<div><dt>Open jobs</dt><dd>2M+</dd></div>
+<div><dt>Open jobs</dt><dd>1.8M+</dd></div>
 <div><dt>Companies</dt><dd>40,000+</dd></div>
-<div><dt>Job systems</dt><dd>12</dd></div>
+<div><dt>Job systems</dt><dd>11</dd></div>
 <div><dt>Price</dt><dd>$3 / 1,000</dd></div>
 </dl>
 
 <h2 id="systems">Pick a job system</h2>
-<p>Each job system has its own page and its own Apify tool with the same data and price. Use the main tool to search all twelve at once.</p>
+<p>Each job system has its own page and its own Apify tool with the same data and price. Use the main tool to search all eleven at once.</p>
 <ul class="systems">
 ${systems}
 </ul>
@@ -241,7 +241,7 @@ ${presets}
 </ul>
 
 <h2 id="api">One API call</h2>
-<p>This asks for 100 data engineer jobs in the US across all 12 job systems. Every filter in the Apify form works in the API too.</p>
+<p>This asks for 100 data engineer jobs in the US across all 11 job systems. Every filter in the Apify form works in the API too.</p>
 ${apiExamples("career-site-jobs", { keywords: ["data engineer"], countries: ["US"], maxResults: 100 })}
 
 <h2>What you get for each job</h2>
@@ -261,14 +261,14 @@ ${code("JSON", JSON.stringify(SAMPLES.greenhouse, null, 2))}
 ${PRICING}
 
 <h2>Questions</h2>
-<details><summary>Where does the data come from?</summary><p>From the job listings that employers publish on their own careers pages, on the 12 job systems above. Every company in the index is checked about once a day, so jobs appear within a day of being posted and are marked closed when they come down.</p></details>
+<details><summary>Where does the data come from?</summary><p>From the job listings that employers publish on their own careers pages, on the 11 job systems above. Every company in the index is checked about once a day, so jobs appear within a day of being posted and are marked closed when they come down. We respect robots.txt: we only read career sites whose robots.txt allows it, and re-check each site every week. If a company asks crawlers to stay away, its jobs aren't in the index.</p></details>
 <details><summary>Do I need a list of companies?</summary><p>No. Over 40,000 companies are already in the index, so a search returns matches from all of them. You can still limit a search to the companies you name, or paste a careers-page link.</p></details>
 <details><summary>Does it include LinkedIn or Indeed jobs?</summary><p>No. Only jobs from employers' own career sites, which is where they appear first. For LinkedIn or Indeed postings, use a job-board scraper.</p></details>
 <details><summary>Can I get only the new jobs each day?</summary><p>Yes. Turn on <strong>Only jobs new since my last run</strong>, optionally <strong>Also list jobs that closed since my last run</strong>, and schedule a daily run. Set Max jobs above a day's worth of new jobs for your search.</p></details>
 <details><summary>How does it compare with other job APIs?</summary><p>See <a href="compare.html">the comparison of career site job APIs on Apify</a>, with each tool's price and stated coverage.</p></details>
 `;
   return page({ name: "index.html", title: "Career Site Jobs API: Jobs from 40,000+ Career Sites", previewTitle: "Career Site Jobs",
-    description: "Search 2M+ open jobs from 40,000+ companies' own career sites on Workday, Greenhouse, Lever, iCIMS and 8 more job systems. Daily feed, API, $3 per 1,000 jobs.", body });
+    description: "Search 1.8M+ open jobs from 40,000+ companies' own career sites on Workday, Greenhouse, Lever, iCIMS and 7 more job systems. Daily feed, API, $3 per 1,000 jobs.", body });
 }
 
 function systemPage(ats) {
@@ -321,7 +321,7 @@ ${PRICING}
 <details><summary>How do I get all ${esc(a.label)} jobs without a list of companies?</summary><p>Search here. ${esc(a.companies)} companies that hire on ${esc(a.label)} are already indexed and checked daily, so a search like <code>${esc(a.quick)}</code> returns matches from all of them at once.</p></details>
 <details><summary>How fresh are the jobs?</summary><p>Every company is checked about once every 24 hours. <code>firstSeenAt</code> tells you when we first found each job, and closed jobs are marked when they come down.</p></details>
 <details><summary>Does it include LinkedIn or Indeed jobs?</summary><p>No. Only jobs from employers' own ${esc(a.label)} career sites, where they appear first and disappear when filled.</p></details>
-<details><summary>Can I search other job systems too?</summary><p>Yes. <a href="${MAIN}">Career Site Jobs API</a> searches all 12 job systems at once, with the same data and price.</p></details>
+<details><summary>Can I search other job systems too?</summary><p>Yes. <a href="${MAIN}">Career Site Jobs API</a> searches all 11 job systems at once, with the same data and price.</p></details>
 
 <h2>Other job systems</h2>
 <p>${others}</p>
@@ -336,7 +336,7 @@ function comparePage() {
   const per1k = (usd) => (usd == null ? "–" : `$${(usd * 1000).toFixed(2)}`);
   const perRun = (usd) => (usd == null ? "–" : `$${usd < 0.001 ? usd.toFixed(5) : usd.toFixed(2)}`);
   const claim = {
-    "trap_check~career-site-jobs": "2M+ open jobs from 40,000+ companies on 12 job systems (our own count, rounded down)",
+    "trap_check~career-site-jobs": "1.8M+ open jobs from 40,000+ companies on 11 job systems (our own count, rounded down)",
     "fantastic-jobs~career-site-job-listing-api": "275k+ company career sites on 58 ATS platforms, with AI and LinkedIn company data",
     "fantastic-jobs~career-site-job-listing-feed": "Same data as their API, delivered as a feed",
     "jobo.world~ats-jobs-api": "7 million+ live jobs on 200+ ATS platforms",

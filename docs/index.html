@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Career Site Jobs API: Jobs from 40,000+ Career Sites</title>
-<meta name="description" content="Search 2M+ open jobs from 40,000+ companies' own career sites on Workday, Greenhouse, Lever, iCIMS and 8 more job systems. Daily feed, API, $3 per 1,000 jobs.">
+<meta name="description" content="Search 1.8M+ open jobs from 40,000+ companies' own career sites on Workday, Greenhouse, Lever, iCIMS and 7 more job systems. Daily feed, API, $3 per 1,000 jobs.">
 <link rel="canonical" href="https://anointedxwolf.github.io/career-site-jobs/">
-<meta property="og:type" content="website"><meta property="og:title" content="Career Site Jobs API: Jobs from 40,000+ Career Sites"><meta property="og:description" content="Search 2M+ open jobs from 40,000+ companies' own career sites on Workday, Greenhouse, Lever, iCIMS and 8 more job systems. Daily feed, API, $3 per 1,000 jobs."><meta property="og:url" content="https://anointedxwolf.github.io/career-site-jobs/">
+<meta property="og:type" content="website"><meta property="og:title" content="Career Site Jobs API: Jobs from 40,000+ Career Sites"><meta property="og:description" content="Search 1.8M+ open jobs from 40,000+ companies' own career sites on Workday, Greenhouse, Lever, iCIMS and 7 more job systems. Daily feed, API, $3 per 1,000 jobs."><meta property="og:url" content="https://anointedxwolf.github.io/career-site-jobs/">
 <style>
 /* Layout: one 64rem reading column. Home = facts, system grid, API call, reference. System pages read like API docs. */
 :root {
@@ -98,17 +98,17 @@ footer.bottom p { max-width: none; }
 </div></header><main><div class="wrap">
 <p class="eyebrow">Job postings API</p>
 <h1>Every job on 40,000+ company career sites, in one search</h1>
-<p class="lead">Career Site Jobs reads the job listings employers post on their own career sites, on Workday, Greenhouse, Lever, iCIMS and 8 more job systems, and checks each company about once a day. Search 2 million+ open jobs by title, location, remote, pay and seniority, or take new and closed jobs as a daily feed. No code needed, or one API call.</p>
+<p class="lead">Career Site Jobs reads the job listings employers post on their own career sites, on Workday, Greenhouse, Lever, iCIMS and 7 more job systems, and checks each company about once a day. Search 1.8 million+ open jobs by title, location, remote, pay and seniority, or take new and closed jobs as a daily feed. No code needed, or one API call.</p>
 <div class="ctas"><a class="btn primary" href="https://apify.com/trap_check/career-site-jobs">Try it on Apify</a><a class="btn secondary" href="#api">See the API call</a></div>
 <dl class="facts">
-<div><dt>Open jobs</dt><dd>2M+</dd></div>
+<div><dt>Open jobs</dt><dd>1.8M+</dd></div>
 <div><dt>Companies</dt><dd>40,000+</dd></div>
-<div><dt>Job systems</dt><dd>12</dd></div>
+<div><dt>Job systems</dt><dd>11</dd></div>
 <div><dt>Price</dt><dd>$3 / 1,000</dd></div>
 </dl>
 
 <h2 id="systems">Pick a job system</h2>
-<p>Each job system has its own page and its own Apify tool with the same data and price. Use the main tool to search all twelve at once.</p>
+<p>Each job system has its own page and its own Apify tool with the same data and price. Use the main tool to search all eleven at once.</p>
 <ul class="systems">
 <li><a href="workday.html"><strong>Workday</strong><span>800K+ jobs · 5,000+ companies</span></a></li>
 <li><a href="greenhouse.html"><strong>Greenhouse</strong><span>170K+ jobs · 5,000+ companies</span></a></li>
@@ -116,7 +116,6 @@ footer.bottom p { max-width: none; }
 <li><a href="ashby.html"><strong>Ashby</strong><span>55K+ jobs · 3,000+ companies</span></a></li>
 <li><a href="icims.html"><strong>iCIMS</strong><span>190K+ jobs · 1,900+ companies</span></a></li>
 <li><a href="oracle.html"><strong>Oracle</strong><span>260K+ jobs · 880+ companies</span></a></li>
-<li><a href="smartrecruiters.html"><strong>SmartRecruiters</strong><span>180K+ jobs · 1,400+ companies</span></a></li>
 <li><a href="workable.html"><strong>Workable</strong><span>45K+ jobs · 1,600+ companies</span></a></li>
 <li><a href="bamboohr.html"><strong>BambooHR</strong><span>49K+ jobs · 6,900+ companies</span></a></li>
 <li><a href="paylocity.html"><strong>Paylocity</strong><span>95K+ jobs · 7,000+ companies</span></a></li>
@@ -134,7 +133,7 @@ footer.bottom p { max-width: none; }
 </ul>
 
 <h2 id="api">One API call</h2>
-<p>This asks for 100 data engineer jobs in the US across all 12 job systems. Every filter in the Apify form works in the API too.</p>
+<p>This asks for 100 data engineer jobs in the US across all 11 job systems. Every filter in the Apify form works in the API too.</p>
 <div class="grid2">
 <figure class="code"><figcaption>curl</figcaption><pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/trap_check~career-site-jobs/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer $APIFY_TOKEN&quot; \
@@ -226,14 +225,14 @@ for job in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 <p>Full descriptions cost nothing extra, and each run has a tiny start fee ($0.00005). Apify's free monthly credit covers about 1,600 jobs. Set a maximum charge per run in the run options to cap spend.</p>
 
 <h2>Questions</h2>
-<details><summary>Where does the data come from?</summary><p>From the job listings that employers publish on their own careers pages, on the 12 job systems above. Every company in the index is checked about once a day, so jobs appear within a day of being posted and are marked closed when they come down.</p></details>
+<details><summary>Where does the data come from?</summary><p>From the job listings that employers publish on their own careers pages, on the 11 job systems above. Every company in the index is checked about once a day, so jobs appear within a day of being posted and are marked closed when they come down. We respect robots.txt: we only read career sites whose robots.txt allows it, and re-check each site every week. If a company asks crawlers to stay away, its jobs aren't in the index.</p></details>
 <details><summary>Do I need a list of companies?</summary><p>No. Over 40,000 companies are already in the index, so a search returns matches from all of them. You can still limit a search to the companies you name, or paste a careers-page link.</p></details>
 <details><summary>Does it include LinkedIn or Indeed jobs?</summary><p>No. Only jobs from employers' own career sites, which is where they appear first. For LinkedIn or Indeed postings, use a job-board scraper.</p></details>
 <details><summary>Can I get only the new jobs each day?</summary><p>Yes. Turn on <strong>Only jobs new since my last run</strong>, optionally <strong>Also list jobs that closed since my last run</strong>, and schedule a daily run. Set Max jobs above a day's worth of new jobs for your search.</p></details>
 <details><summary>How does it compare with other job APIs?</summary><p>See <a href="compare.html">the comparison of career site job APIs on Apify</a>, with each tool's price and stated coverage.</p></details>
 </div></main><footer class="bottom"><div class="wrap">
 <p>Career Site Jobs runs on Apify and is made by <a href="https://apify.com/trap_check">trap_check</a>. Counts are rounded down from our index on December 1, 2026.</p>
-<p>Not affiliated with or endorsed by Workday, Greenhouse, Lever, Ashby, iCIMS, Oracle, SmartRecruiters, Workable, BambooHR, Paylocity, Recruitee or Personio. The tools read the job listings employers publish on their own public careers pages.</p>
+<p>Not affiliated with or endorsed by Workday, Greenhouse, Lever, Ashby, iCIMS, Oracle, Workable, BambooHR, Paylocity, Recruitee or Personio. The tools read the job listings employers publish on their own public careers pages.</p>
 </div></footer>
 </body>
 </html>
