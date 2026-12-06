@@ -9,7 +9,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ATS, extraTasks } from "../apify-tools/scripts/make-ats-actors.mjs";
+import { ATS, cadence, extraTasks } from "../apify-tools/scripts/make-ats-actors.mjs";
 import { PRESETS } from "../apify-tools/scripts/make-preset-actors.mjs";
 import { DEFAULT_BASE, INDEXNOW_KEY } from "./config.mjs";
 
@@ -184,14 +184,15 @@ for job in client.dataset(run["defaultDatasetId"]).iterate_items():
 <p class="muted">Get a token in Apify Console under Settings, API &amp; Integrations. The call waits for the run and returns the jobs as JSON. Add <code>&amp;format=csv</code> to the URL for CSV.</p>`;
 }
 
-const FIELDS = `<div class="table-wrap"><table>
+// check: "daily check" on pages of job systems read daily, "check" where Workday is included (read every few days).
+const FIELDS = (check) => `<div class="table-wrap"><table>
 <thead><tr><th>Field</th><th>What it holds</th></tr></thead>
 <tbody>
 <tr><td><code>title</code>, <code>company</code>, <code>location</code>, <code>country</code></td><td>Job title, employer, location text and two-letter country code</td></tr>
 <tr><td><code>workplaceType</code></td><td><code>remote</code>, <code>hybrid</code> or <code>onsite</code> where the employer or the listing says so</td></tr>
 <tr><td><code>seniority</code>, <code>department</code>, <code>employmentType</code></td><td>Worked out from the title, and the employer's own department and job type</td></tr>
 <tr><td><code>salaryMin</code>, <code>salaryMax</code>, <code>salaryCurrency</code>, <code>salaryPeriod</code>, <code>salary</code></td><td>Posted pay, when the employer publishes it</td></tr>
-<tr><td><code>postedAt</code>, <code>firstSeenAt</code></td><td>The employer's posting date, and when our daily check first found the job</td></tr>
+<tr><td><code>postedAt</code>, <code>firstSeenAt</code></td><td>The employer's posting date, and when our ${check} first found the job</td></tr>
 <tr><td><code>url</code></td><td>The job page on the employer's careers site, where people apply</td></tr>
 <tr><td><code>sourceAts</code>, <code>companyId</code>, <code>id</code></td><td>Stable ids for de-duplication</td></tr>
 <tr><td><code>descriptionText</code>, <code>descriptionHtml</code></td><td>Full description, when you turn descriptions on (no extra charge)</td></tr>
@@ -220,7 +221,7 @@ function home() {
   const body = `
 <p class="eyebrow">Job postings API</p>
 <h1>Every job on 40,000+ company career sites, in one search</h1>
-<p class="lead">Career Site Jobs reads the job listings employers post on their own career sites, on Workday, Greenhouse, Lever, iCIMS and 7 more job systems, and checks each company about once a day. Search 1.8 million+ open jobs by title, location, remote, pay and seniority, or take new and closed jobs as a daily feed. No code needed, or one API call.</p>
+<p class="lead">Career Site Jobs reads the job listings employers post on their own career sites, on Workday, Greenhouse, Lever, iCIMS and 7 more job systems, and checks each company about once a day (Workday every few days). Search 1.8 million+ open jobs by title, location, remote, pay and seniority, or take new and closed jobs as a daily feed. No code needed, or one API call.</p>
 <div class="ctas"><a class="btn primary" href="${MAIN}">Try it on Apify</a><a class="btn secondary" href="#api">See the API call</a></div>
 <dl class="facts">
 <div><dt>Open jobs</dt><dd>1.8M+</dd></div>
@@ -245,7 +246,7 @@ ${presets}
 ${apiExamples("career-site-jobs", { keywords: ["data engineer"], countries: ["US"], maxResults: 100 })}
 
 <h2>What you get for each job</h2>
-${FIELDS}
+${FIELDS("check")}
 <p>One real job from the index:</p>
 ${code("JSON", JSON.stringify(SAMPLES.greenhouse, null, 2))}
 
@@ -261,7 +262,7 @@ ${code("JSON", JSON.stringify(SAMPLES.greenhouse, null, 2))}
 ${PRICING}
 
 <h2>Questions</h2>
-<details><summary>Where does the data come from?</summary><p>From the job listings that employers publish on their own careers pages, on the 11 job systems above. Every company in the index is checked about once a day, so jobs appear within a day of being posted and are marked closed when they come down. We respect robots.txt: we only read career sites whose robots.txt allows it, and re-check each site every week. If a company asks crawlers to stay away, its jobs aren't in the index.</p></details>
+<details><summary>Where does the data come from?</summary><p>From the job listings that employers publish on their own careers pages, on the 11 job systems above. Every company in the index is checked about once a day (Workday every few days); new jobs appear at the next check, and closed jobs are marked when they come down. We respect robots.txt: we only read career sites whose robots.txt allows it, and re-check each site every week. If a company asks crawlers to stay away, its jobs aren't in the index.</p></details>
 <details><summary>Do I need a list of companies?</summary><p>No. Over 40,000 companies are already in the index, so a search returns matches from all of them. You can still limit a search to the companies you name, or paste a careers-page link.</p></details>
 <details><summary>Does it include LinkedIn or Indeed jobs?</summary><p>No. Only jobs from employers' own career sites, which is where they appear first. For LinkedIn or Indeed postings, use a job-board scraper.</p></details>
 <details><summary>Can I get only the new jobs each day?</summary><p>Yes. Turn on <strong>Only jobs new since my last run</strong>, optionally <strong>Also list jobs that closed since my last run</strong>, and schedule a daily run. Set Max jobs above a day's worth of new jobs for your search.</p></details>
@@ -282,17 +283,17 @@ function systemPage(ats) {
 <p class="crumbs"><a href="index.html">Career Site Jobs</a> / <a href="index.html#systems">Job systems</a> / ${esc(a.label)}</p>
 <p class="eyebrow">${esc(a.label)} job postings</p>
 <h1>${esc(a.label)} Jobs API</h1>
-<p class="lead">Search ${esc(a.jobs)} open jobs from ${esc(a.companies)} companies that hire on ${esc(a.label)} in one go: ${esc(a.who)}, such as ${esc(a.examples.join(", "))}. Each company's ${esc(a.label)} careers site is checked about once a day.</p>
+<p class="lead">Search ${esc(a.jobs)} open jobs from ${esc(a.companies)} companies that hire on ${esc(a.label)} in one go: ${esc(a.who)}, such as ${esc(a.examples.join(", "))}. Each company's ${esc(a.label)} careers site is checked ${cadence(ats) === "daily" ? "about once a day" : "every few days"}.</p>
 <div class="ctas"><a class="btn primary" href="${APIFY}/${actor}">Open ${esc(a.label)} Jobs API on Apify</a><a class="btn secondary" href="#api">See the API call</a></div>
 <dl class="facts">
 <div><dt>Open jobs</dt><dd>${short(a.jobs)}</dd></div>
 <div><dt>Companies</dt><dd>${esc(a.companies)}</dd></div>
-<div><dt>Checked</dt><dd>Daily</dd></div>
+<div><dt>Checked</dt><dd>${cadence(ats) === "daily" ? "Daily" : "Every few days"}</dd></div>
 <div><dt>Price</dt><dd>$3 / 1,000</dd></div>
 </dl>
 
 <h2>Is there an official ${esc(a.label)} jobs API?</h2>
-<p>Not one that searches across employers. ${esc(a.official)} This tool reads every company's public ${esc(a.label)} listings each day and puts them in one search, so you don't need a list of companies.</p>
+<p>Not one that searches across employers. ${esc(a.official)} This tool reads every company's public ${esc(a.label)} listings ${cadence(ats) === "daily" ? "each day" : "every few days"} and puts them in one search, so you don't need a list of companies.</p>
 
 <h2 id="api">Get ${esc(a.label)} jobs with one API call</h2>
 <p>This asks for 100 ${esc(a.quick)} jobs${countries.length ? ` in ${countries[0] === "US" ? "the US" : countries[0] === "NL" ? "the Netherlands" : countries.join(", ")}` : ""}. Add filters for location, remote, seniority, pay, posting date or companies, the same as in the Apify form.</p>
@@ -302,7 +303,7 @@ ${apiExamples(actor, input)}
 <p>One real ${esc(a.label)} job from the index (fields are empty when the employer doesn't publish them):</p>
 ${code("JSON", JSON.stringify(SAMPLES[ats], null, 2))}
 <p>${esc(a.salary)}</p>
-${FIELDS}
+${FIELDS(cadence(ats) === "daily" ? "daily check" : "check")}
 
 <h2>A daily feed of new and closed ${esc(a.label)} jobs</h2>
 <p>For job boards and datasets: each run returns only the jobs first seen since your previous run, plus the ones employers took down, so your copy stays current. The first run returns the newest matching jobs, up to Max jobs.</p>
@@ -318,8 +319,8 @@ ${code("Input", JSON.stringify(exportTask.input, null, 2))}
 ${PRICING}
 
 <h2>Questions</h2>
-<details><summary>How do I get all ${esc(a.label)} jobs without a list of companies?</summary><p>Search here. ${esc(a.companies)} companies that hire on ${esc(a.label)} are already indexed and checked daily, so a search like <code>${esc(a.quick)}</code> returns matches from all of them at once.</p></details>
-<details><summary>How fresh are the jobs?</summary><p>Every company is checked about once every 24 hours. <code>firstSeenAt</code> tells you when we first found each job, and closed jobs are marked when they come down.</p></details>
+<details><summary>How do I get all ${esc(a.label)} jobs without a list of companies?</summary><p>Search here. ${esc(a.companies)} companies that hire on ${esc(a.label)} are already indexed and checked ${cadence(ats)}, so a search like <code>${esc(a.quick)}</code> returns matches from all of them at once.</p></details>
+<details><summary>How fresh are the jobs?</summary><p>Every company is checked ${cadence(ats) === "daily" ? "about once every 24 hours" : "every few days"}. <code>firstSeenAt</code> tells you when we first found each job, and closed jobs are marked when they come down.</p></details>
 <details><summary>Does it include LinkedIn or Indeed jobs?</summary><p>No. Only jobs from employers' own ${esc(a.label)} career sites, where they appear first and disappear when filled.</p></details>
 <details><summary>Can I search other job systems too?</summary><p>Yes. <a href="${MAIN}">Career Site Jobs API</a> searches all 11 job systems at once, with the same data and price.</p></details>
 
@@ -328,7 +329,7 @@ ${PRICING}
 `;
   const seoTitle = `${a.label} Jobs API: Search ${short(a.jobs)} ${a.label} Job Listings`;
   return page({ name: file(ats), title: seoTitle.length <= 60 ? seoTitle : `${a.label} Jobs API: Search ${short(a.jobs)} Job Listings`,
-    description: `Get every ${a.label} job posting as JSON or CSV: ${a.jobs} open jobs from ${a.companies} companies, checked daily, no company list needed. API examples in curl, Python and JavaScript.`.slice(0, 160),
+    description: `Get every ${a.label} job posting as JSON or CSV: ${a.jobs} open jobs from ${a.companies} companies, checked ${cadence(ats)}, no company list needed. API examples in curl, Python and JavaScript.`.slice(0, 160),
     body, current: "systems" });
 }
 

@@ -98,7 +98,7 @@ footer.bottom p { max-width: none; }
 </div></header><main><div class="wrap">
 <p class="eyebrow">Job postings API</p>
 <h1>Every job on 40,000+ company career sites, in one search</h1>
-<p class="lead">Career Site Jobs reads the job listings employers post on their own career sites, on Workday, Greenhouse, Lever, iCIMS and 7 more job systems, and checks each company about once a day. Search 1.8 million+ open jobs by title, location, remote, pay and seniority, or take new and closed jobs as a daily feed. No code needed, or one API call.</p>
+<p class="lead">Career Site Jobs reads the job listings employers post on their own career sites, on Workday, Greenhouse, Lever, iCIMS and 7 more job systems, and checks each company about once a day (Workday every few days). Search 1.8 million+ open jobs by title, location, remote, pay and seniority, or take new and closed jobs as a daily feed. No code needed, or one API call.</p>
 <div class="ctas"><a class="btn primary" href="https://apify.com/trap_check/career-site-jobs">Try it on Apify</a><a class="btn secondary" href="#api">See the API call</a></div>
 <dl class="facts">
 <div><dt>Open jobs</dt><dd>1.8M+</dd></div>
@@ -173,7 +173,7 @@ for job in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 <tr><td><code>workplaceType</code></td><td><code>remote</code>, <code>hybrid</code> or <code>onsite</code> where the employer or the listing says so</td></tr>
 <tr><td><code>seniority</code>, <code>department</code>, <code>employmentType</code></td><td>Worked out from the title, and the employer's own department and job type</td></tr>
 <tr><td><code>salaryMin</code>, <code>salaryMax</code>, <code>salaryCurrency</code>, <code>salaryPeriod</code>, <code>salary</code></td><td>Posted pay, when the employer publishes it</td></tr>
-<tr><td><code>postedAt</code>, <code>firstSeenAt</code></td><td>The employer's posting date, and when our daily check first found the job</td></tr>
+<tr><td><code>postedAt</code>, <code>firstSeenAt</code></td><td>The employer's posting date, and when our check first found the job</td></tr>
 <tr><td><code>url</code></td><td>The job page on the employer's careers site, where people apply</td></tr>
 <tr><td><code>sourceAts</code>, <code>companyId</code>, <code>id</code></td><td>Stable ids for de-duplication</td></tr>
 <tr><td><code>descriptionText</code>, <code>descriptionHtml</code></td><td>Full description, when you turn descriptions on (no extra charge)</td></tr>
@@ -225,7 +225,7 @@ for job in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 <p>Full descriptions cost nothing extra, and each run has a tiny start fee ($0.00005). Apify's free monthly credit covers about 1,600 jobs. Set a maximum charge per run in the run options to cap spend.</p>
 
 <h2>Questions</h2>
-<details><summary>Where does the data come from?</summary><p>From the job listings that employers publish on their own careers pages, on the 11 job systems above. Every company in the index is checked about once a day, so jobs appear within a day of being posted and are marked closed when they come down. We respect robots.txt: we only read career sites whose robots.txt allows it, and re-check each site every week. If a company asks crawlers to stay away, its jobs aren't in the index.</p></details>
+<details><summary>Where does the data come from?</summary><p>From the job listings that employers publish on their own careers pages, on the 11 job systems above. Every company in the index is checked about once a day (Workday every few days); new jobs appear at the next check, and closed jobs are marked when they come down. We respect robots.txt: we only read career sites whose robots.txt allows it, and re-check each site every week. If a company asks crawlers to stay away, its jobs aren't in the index.</p></details>
 <details><summary>Do I need a list of companies?</summary><p>No. Over 40,000 companies are already in the index, so a search returns matches from all of them. You can still limit a search to the companies you name, or paste a careers-page link.</p></details>
 <details><summary>Does it include LinkedIn or Indeed jobs?</summary><p>No. Only jobs from employers' own career sites, which is where they appear first. For LinkedIn or Indeed postings, use a job-board scraper.</p></details>
 <details><summary>Can I get only the new jobs each day?</summary><p>Yes. Turn on <strong>Only jobs new since my last run</strong>, optionally <strong>Also list jobs that closed since my last run</strong>, and schedule a daily run. Set Max jobs above a day's worth of new jobs for your search.</p></details>

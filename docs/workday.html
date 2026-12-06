@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Workday Jobs API: Search 800K+ Workday Job Listings</title>
-<meta name="description" content="Get every Workday job posting as JSON or CSV: 800,000+ open jobs from 5,000+ companies, checked daily, no company list needed. API examples in curl, Python and ">
+<meta name="description" content="Get every Workday job posting as JSON or CSV: 800,000+ open jobs from 5,000+ companies, checked every few days, no company list needed. API examples in curl, Py">
 <link rel="canonical" href="https://anointedxwolf.github.io/career-site-jobs/workday.html">
-<meta property="og:type" content="website"><meta property="og:title" content="Workday Jobs API: Search 800K+ Workday Job Listings"><meta property="og:description" content="Get every Workday job posting as JSON or CSV: 800,000+ open jobs from 5,000+ companies, checked daily, no company list needed. API examples in curl, Python and "><meta property="og:url" content="https://anointedxwolf.github.io/career-site-jobs/workday.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Workday Jobs API: Search 800K+ Workday Job Listings"><meta property="og:description" content="Get every Workday job posting as JSON or CSV: 800,000+ open jobs from 5,000+ companies, checked every few days, no company list needed. API examples in curl, Py"><meta property="og:url" content="https://anointedxwolf.github.io/career-site-jobs/workday.html">
 <style>
 /* Layout: one 64rem reading column. Home = facts, system grid, API call, reference. System pages read like API docs. */
 :root {
@@ -99,17 +99,17 @@ footer.bottom p { max-width: none; }
 <p class="crumbs"><a href="index.html">Career Site Jobs</a> / <a href="index.html#systems">Job systems</a> / Workday</p>
 <p class="eyebrow">Workday job postings</p>
 <h1>Workday Jobs API</h1>
-<p class="lead">Search 800,000+ open jobs from 5,000+ companies that hire on Workday in one go: large enterprises, retailers, hospitals and universities, such as Accenture, CVS Health, Lowe's. Each company's Workday careers site is checked about once a day.</p>
+<p class="lead">Search 800,000+ open jobs from 5,000+ companies that hire on Workday in one go: large enterprises, retailers, hospitals and universities, such as Accenture, CVS Health, Lowe's. Each company's Workday careers site is checked every few days.</p>
 <div class="ctas"><a class="btn primary" href="https://apify.com/trap_check/workday-jobs-api">Open Workday Jobs API on Apify</a><a class="btn secondary" href="#api">See the API call</a></div>
 <dl class="facts">
 <div><dt>Open jobs</dt><dd>800K+</dd></div>
 <div><dt>Companies</dt><dd>5,000+</dd></div>
-<div><dt>Checked</dt><dd>Daily</dd></div>
+<div><dt>Checked</dt><dd>Every few days</dd></div>
 <div><dt>Price</dt><dd>$3 / 1,000</dd></div>
 </dl>
 
 <h2>Is there an official Workday jobs API?</h2>
-<p>Not one that searches across employers. Workday has no public jobs API. Each company runs its own Workday careers site, at its own address. This tool reads every company's public Workday listings each day and puts them in one search, so you don't need a list of companies.</p>
+<p>Not one that searches across employers. Workday has no public jobs API. Each company runs its own Workday careers site, at its own address. This tool reads every company's public Workday listings every few days and puts them in one search, so you don't need a list of companies.</p>
 
 <h2 id="api">Get Workday jobs with one API call</h2>
 <p>This asks for 100 registered nurse jobs in the US. Add filters for location, remote, seniority, pay, posting date or companies, the same as in the Apify form.</p>
@@ -178,7 +178,7 @@ for job in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 <tr><td><code>workplaceType</code></td><td><code>remote</code>, <code>hybrid</code> or <code>onsite</code> where the employer or the listing says so</td></tr>
 <tr><td><code>seniority</code>, <code>department</code>, <code>employmentType</code></td><td>Worked out from the title, and the employer's own department and job type</td></tr>
 <tr><td><code>salaryMin</code>, <code>salaryMax</code>, <code>salaryCurrency</code>, <code>salaryPeriod</code>, <code>salary</code></td><td>Posted pay, when the employer publishes it</td></tr>
-<tr><td><code>postedAt</code>, <code>firstSeenAt</code></td><td>The employer's posting date, and when our daily check first found the job</td></tr>
+<tr><td><code>postedAt</code>, <code>firstSeenAt</code></td><td>The employer's posting date, and when our check first found the job</td></tr>
 <tr><td><code>url</code></td><td>The job page on the employer's careers site, where people apply</td></tr>
 <tr><td><code>sourceAts</code>, <code>companyId</code>, <code>id</code></td><td>Stable ids for de-duplication</td></tr>
 <tr><td><code>descriptionText</code>, <code>descriptionHtml</code></td><td>Full description, when you turn descriptions on (no extra charge)</td></tr>
@@ -219,8 +219,8 @@ for job in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 <p>Full descriptions cost nothing extra, and each run has a tiny start fee ($0.00005). Apify's free monthly credit covers about 1,600 jobs. Set a maximum charge per run in the run options to cap spend.</p>
 
 <h2>Questions</h2>
-<details><summary>How do I get all Workday jobs without a list of companies?</summary><p>Search here. 5,000+ companies that hire on Workday are already indexed and checked daily, so a search like <code>registered nurse</code> returns matches from all of them at once.</p></details>
-<details><summary>How fresh are the jobs?</summary><p>Every company is checked about once every 24 hours. <code>firstSeenAt</code> tells you when we first found each job, and closed jobs are marked when they come down.</p></details>
+<details><summary>How do I get all Workday jobs without a list of companies?</summary><p>Search here. 5,000+ companies that hire on Workday are already indexed and checked every few days, so a search like <code>registered nurse</code> returns matches from all of them at once.</p></details>
+<details><summary>How fresh are the jobs?</summary><p>Every company is checked every few days. <code>firstSeenAt</code> tells you when we first found each job, and closed jobs are marked when they come down.</p></details>
 <details><summary>Does it include LinkedIn or Indeed jobs?</summary><p>No. Only jobs from employers' own Workday career sites, where they appear first and disappear when filled.</p></details>
 <details><summary>Can I search other job systems too?</summary><p>Yes. <a href="https://apify.com/trap_check/career-site-jobs">Career Site Jobs API</a> searches all 11 job systems at once, with the same data and price.</p></details>
 
